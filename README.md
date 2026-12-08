@@ -15,7 +15,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 
 - `src/data/projects.ts` contains the slides, captions, and image descriptions for the work carousel.
 - `src/components/BriocheGallery.tsx` controls the Social and Menu page galleries.
-- `src/app/page.tsx` contains the page sections and navigation.
+- `src/app/page.tsx` contains the page sections, horizontal navigation, and Projects dropdown.
 - `src/app/globals.css` contains the visual styles and local font definitions.
 - `public/work/` and `public/fonts/` contain the portfolio artwork and font files.
 

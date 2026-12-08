@@ -124,6 +124,78 @@ button {
   font-weight: 700;
 }
 
+.projects-dropdown {
+  position: relative;
+}
+
+.projects-trigger {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.projects-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.projects-trigger:hover {
+  opacity: 0.62;
+}
+
+.projects-chevron {
+  width: 11px;
+  height: 11px;
+  transition: transform 180ms ease;
+}
+
+.projects-chevron path {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+}
+
+.projects-dropdown[open] .projects-chevron {
+  transform: rotate(180deg);
+}
+
+.projects-menu {
+  position: absolute;
+  top: calc(100% + 13px);
+  right: -14px;
+  z-index: 5;
+  width: 225px;
+  border: 1px solid var(--line);
+  padding: 7px;
+  background: var(--paper);
+  box-shadow: 0 12px 28px rgba(25, 26, 23, 0.12);
+}
+
+.projects-menu a {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 10px;
+  font-size: 10px;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.projects-menu a span {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.projects-menu a:hover {
+  background: var(--acid);
+  opacity: 1;
+}
+
 .site-nav a,
 .footer-link,
 .text-link {
@@ -972,14 +1044,25 @@ button {
   }
 
   .site-nav {
-    gap: 16px;
-    font-size: 10px;
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .projects-trigger {
+    min-height: 33px;
   }
 
   .nav-contact {
     min-height: 33px;
-    gap: 7px;
-    padding: 0 8px;
+    gap: 5px;
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+
+  .projects-menu {
+    top: calc(100% + 12px);
+    right: -8px;
+    width: 200px;
   }
 
   .hero {

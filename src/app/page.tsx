@@ -31,8 +31,23 @@ export default function Home() {
         </a>
         <nav aria-label="Main navigation" className="site-nav">
           <a href="#work">Work</a>
+          <details className="projects-dropdown">
+            <summary className="projects-trigger">
+              Projects
+              <svg aria-hidden="true" className="projects-chevron" fill="none" viewBox="0 0 12 12">
+                <path d="m2 4.5 4 4 4-4" />
+              </svg>
+            </summary>
+            <div className="projects-menu">
+              <a href="#work">Selected work <span>01</span></a>
+              <a href="#brioche">Brioche <span>02</span></a>
+              <a href="#type">Typography <span>03</span></a>
+            </div>
+          </details>
           <a href="#about">About</a>
-          <a className="nav-contact" href="#brioche">Brioche work <span aria-hidden="true">↓</span></a>
+          <a className="nav-contact" href="#brioche">
+            Brioche work <span aria-hidden="true">↓</span>
+          </a>
         </nav>
       </header>
 
@@ -102,7 +117,7 @@ export default function Home() {
         <BriocheGallery />
       </section>
 
-      <section aria-labelledby="type-title" className="type-section page-gutter">
+      <section aria-labelledby="type-title" className="type-section page-gutter" id="type">
         <div className="type-heading">
           <div>
             <p className="eyebrow">In between the briefs</p>
