@@ -14,8 +14,9 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 ## Where to make changes
 
 - `src/data/projects.ts` contains the slides, captions, and image descriptions for the work carousel.
+- `src/components/BriocheGallery.tsx` controls the Social and Menu page galleries.
 - `src/app/page.tsx` contains the page sections and navigation.
 - `src/app/globals.css` contains the visual styles and local font definitions.
 - `public/work/` and `public/fonts/` contain the portfolio artwork and font files.
 
-The carousel is intentionally manual: visitors can move between projects with the arrow or numbered controls, without autoplay. Brioche's original menu and social campaign PDFs are available from the Brioche project section.
+The carousels are intentionally manual: visitors can move through projects and Brioche page images with category, arrow, and page controls, without autoplay. Brioche's social campaign and catering menu are displayed inline as image galleries.

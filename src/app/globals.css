@@ -566,130 +566,161 @@ button {
 }
 
 .brioche-section {
-  position: relative;
   display: grid;
-  min-height: 460px;
-  grid-template-columns: minmax(0, 1fr) 160px;
+  min-height: 650px;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
   align-items: center;
-  overflow: hidden;
+  gap: clamp(35px, 6vw, 90px);
   background: #e4e0d4;
-  padding-top: 65px;
-  padding-bottom: 65px;
+  padding-top: 80px;
+  padding-bottom: 80px;
 }
 
 .brioche-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 480px;
+  max-width: 410px;
 }
 
 .brioche-copy .eyebrow {
-  margin-bottom: 17px;
+  margin-bottom: 20px;
   color: #69665b;
 }
 
 .brioche-copy h2 {
-  font-size: clamp(60px, 8vw, 100px);
+  font-size: clamp(55px, 6.4vw, 88px);
   line-height: 0.82;
 }
 
 .brioche-copy > p:not(.eyebrow) {
-  max-width: 310px;
-  margin: 23px 0;
+  max-width: 290px;
+  margin: 25px 0 20px;
   color: #5e5b52;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.75;
 }
 
-.pdf-links {
+.brioche-project-label {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.pdf-links a {
-  display: inline-flex;
-  min-height: 39px;
   align-items: center;
-  gap: 15px;
-  border: 1px solid rgba(25, 26, 23, 0.34);
-  padding: 0 12px;
   font-size: 9px;
   font-weight: 700;
-  transition: background 180ms ease, color 180ms ease;
+  letter-spacing: 0.14em;
 }
 
-.pdf-links a:hover {
+.brioche-gallery {
+  min-width: 0;
+}
+
+.brioche-categories {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.brioche-category {
+  display: flex;
+  min-height: 49px;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(25, 26, 23, 0.22);
+  padding: 0 13px;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: left;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.brioche-category:hover,
+.brioche-category.is-active {
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
 }
 
-.brioche-stamp {
-  position: absolute;
-  top: 50%;
-  right: 17%;
-  display: flex;
-  width: clamp(180px, 22vw, 290px);
-  aspect-ratio: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(25, 26, 23, 0.21);
-  border-radius: 50%;
-  color: rgba(25, 26, 23, 0.65);
-  transform: translateY(-50%) rotate(9deg);
-}
-
-.brioche-stamp span {
-  font-family: "Diner", sans-serif;
-  font-size: clamp(13px, 1.6vw, 20px);
-  letter-spacing: 0.08em;
-}
-
-.brioche-stamp b {
-  margin: 3px 0;
-  font-family: "Tinos", serif;
-  font-size: 42px;
+.brioche-category-count {
+  flex: 0 0 auto;
+  color: #88867e;
+  font-size: 8px;
   font-weight: 400;
 }
 
-.brioche-note {
+.brioche-category.is-active .brioche-category-count,
+.brioche-category:hover .brioche-category-count {
+  color: #d3d1c6;
+}
+
+.brioche-gallery-frame {
   position: relative;
-  z-index: 1;
-  display: flex;
-  height: 280px;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: space-between;
-  border-left: 1px solid rgba(25, 26, 23, 0.24);
-  padding-left: 17px;
-  text-align: right;
+  min-height: 420px;
+  aspect-ratio: 1.18;
+  overflow: hidden;
+  background: #f6f5f0;
 }
 
-.brioche-note-number {
-  font-family: "Diner", sans-serif;
-  font-size: 27px;
+.brioche-gallery-image {
+  object-fit: contain;
+  padding: 12px;
 }
 
-.brioche-note p {
-  margin: 0;
-  font-family: "Tinos", serif;
-  font-size: 23px;
-  font-style: italic;
-  line-height: 1.05;
-}
-
-.brioche-note-line {
-  width: 1px;
-  flex: 1;
-  margin: 14px 0;
-  background: rgba(25, 26, 23, 0.25);
-}
-
-.brioche-note-label {
-  font-size: 8px;
+.brioche-page-count {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  padding: 7px 9px;
+  background: var(--paper);
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.08em;
+}
+
+.brioche-gallery-controls {
+  display: flex;
+  min-height: 49px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(25, 26, 23, 0.22);
+}
+
+.brioche-page-arrow {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.brioche-page-arrow:hover {
+  opacity: 0.62;
+}
+
+.brioche-page-dots {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 5px;
+}
+
+.brioche-page-dot {
+  width: 22px;
+  height: 3px;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: rgba(25, 26, 23, 0.2);
+}
+
+.brioche-page-dot.is-active,
+.brioche-page-dot:hover {
+  background: var(--ink);
 }
 
 .type-section {
@@ -902,9 +933,13 @@ button {
     padding: 26px;
   }
 
-  .brioche-stamp {
-    right: 21%;
-    opacity: 0.5;
+  .brioche-section {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 30px;
+  }
+
+  .brioche-gallery-frame {
+    min-height: 340px;
   }
 
   .type-grid {
@@ -1064,55 +1099,68 @@ button {
   }
 
   .brioche-section {
-    min-height: 500px;
-    grid-template-columns: minmax(0, 1fr) 52px;
-    padding-top: 56px;
-    padding-bottom: 56px;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-top: 70px;
+    padding-bottom: 72px;
   }
 
   .brioche-copy {
-    max-width: 310px;
+    max-width: 350px;
   }
 
   .brioche-copy h2 {
-    font-size: clamp(58px, 15vw, 85px);
+    font-size: clamp(58px, 15vw, 82px);
   }
 
   .brioche-copy > p:not(.eyebrow) {
     max-width: 260px;
   }
 
-  .brioche-stamp {
-    top: 21%;
-    right: -16%;
-    width: 170px;
-    opacity: 0.24;
+  .brioche-categories {
+    gap: 6px;
   }
 
-  .brioche-note {
-    height: 230px;
-    padding-left: 9px;
+  .brioche-category {
+    min-height: 46px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 9px;
+    font-size: 8px;
   }
 
-  .brioche-note-number {
-    font-size: 20px;
-  }
-
-  .brioche-note p {
-    font-size: 17px;
-  }
-
-  .brioche-note-label {
+  .brioche-category-count {
     font-size: 7px;
   }
 
-  .pdf-links {
-    max-width: 260px;
+  .brioche-gallery-frame {
+    min-height: 310px;
+    aspect-ratio: 0.94;
   }
 
-  .pdf-links a {
-    gap: 10px;
+  .brioche-gallery-image {
+    padding: 8px;
+  }
+
+  .brioche-page-count {
+    right: 13px;
+    bottom: 13px;
+  }
+
+  .brioche-gallery-controls {
+    gap: 8px;
+  }
+
+  .brioche-page-arrow {
+    gap: 5px;
     font-size: 8px;
+  }
+
+  .brioche-page-dot {
+    width: 15px;
   }
 
   .type-heading h2 {

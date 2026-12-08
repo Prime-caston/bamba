@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BriocheGallery from "@/components/BriocheGallery";
 import ProjectCarousel from "@/components/ProjectCarousel";
 
 const typographyStudies = [
@@ -31,7 +32,7 @@ export default function Home() {
         <nav aria-label="Main navigation" className="site-nav">
           <a href="#work">Work</a>
           <a href="#about">About</a>
-          <a className="nav-contact" href="#brioche">Brioche work <span aria-hidden="true">↗</span></a>
+          <a className="nav-contact" href="#brioche">Brioche work <span aria-hidden="true">↓</span></a>
         </nav>
       </header>
 
@@ -89,31 +90,16 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="brioche-title" className="brioche-section page-gutter" id="brioche">
-        <div className="brioche-stamp" aria-hidden="true">
-          <span>GOOD FOOD</span><b>+</b><span>GOOD DESIGN</span>
-        </div>
         <div className="brioche-copy">
-          <p className="eyebrow">A little hospitality</p>
+          <p className="eyebrow">02 / A little hospitality</p>
           <h2 id="brioche-title">A seat at<br />the table.</h2>
           <p>
-            Menu and social campaign design for Brioche—made to bring a little
-            more appetite to the everyday.
+            Social campaign and menu design for Brioche. Browse each category
+            and page right here.
           </p>
-          <div className="pdf-links">
-            <a href="/work/brioche-social.pdf" rel="noreferrer" target="_blank">
-              View social campaign <span aria-hidden="true">↗</span>
-            </a>
-            <a href="/work/brioche-menu.pdf" rel="noreferrer" target="_blank">
-              View the menu <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <span className="brioche-project-label">BRIOCHE&nbsp; / &nbsp;CAMPAIGN + MENU</span>
         </div>
-        <div className="brioche-note">
-          <span className="brioche-note-number">02</span>
-          <p>Campaign<br />&amp; menu</p>
-          <span className="brioche-note-line" />
-          <span className="brioche-note-label">BRIOCHE</span>
-        </div>
+        <BriocheGallery />
       </section>
 
       <section aria-labelledby="type-title" className="type-section page-gutter">
