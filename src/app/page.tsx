@@ -1,6 +1,7 @@
 import Image from "next/image";
 import BriocheGallery from "@/components/BriocheGallery";
 import ProjectCarousel from "@/components/ProjectCarousel";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const typographyStudies = [
   {
@@ -48,6 +49,7 @@ export default function Home() {
           <a className="nav-contact" href="#brioche">
             Brioche work <span aria-hidden="true">↓</span>
           </a>
+          <ThemeToggle />
         </nav>
       </header>
 
