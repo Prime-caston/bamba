@@ -22,4 +22,4 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 
 The carousels are intentionally manual: visitors can move through projects and Brioche page images with category, arrow, and page controls, without autoplay. Brioche's social campaign and catering menu are displayed inline as image galleries.
 
-The approved 1200×630 social preview is `src/app/opengraph-image.jpg`. Set `NEXT_PUBLIC_SITE_URL` to the deployed site URL in the production environment so share metadata points to the correct domain.
+The approved 1200×630 social preview is `src/app/opengraph-image.jpg`. Share metadata uses the request host so the image URL works on local and deployed servers. Set `NEXT_PUBLIC_SITE_URL` when you want to use a fixed canonical domain instead.

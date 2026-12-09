@@ -44,6 +44,7 @@
   --surface: #e8e7e0;
   --surface-alt: #e4e0d4;
   --surface-raised: #fdfcf8;
+  --dark-artwork-mat: #111;
   --line: rgba(25, 26, 23, 0.18);
   --graphic-line: rgba(25, 26, 23, 0.19);
   --graphic-subline: rgba(25, 26, 23, 0.12);
@@ -61,6 +62,7 @@
   --surface: #252620;
   --surface-alt: #292a24;
   --surface-raised: #30312b;
+  --dark-artwork-mat: #373831;
   --line: rgba(241, 240, 233, 0.2);
   --graphic-line: rgba(241, 240, 233, 0.2);
   --graphic-subline: rgba(241, 240, 233, 0.12);
@@ -354,6 +356,15 @@ button {
   content: "";
 }
 
+:root[data-theme="dark"] .hero-accent {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .hero-accent::after {
+  bottom: -0.1em;
+  height: 0.08em;
+}
+
 .hero-serif {
   display: inline-block;
   margin-top: 0.12em;
@@ -545,7 +556,7 @@ button {
 }
 
 .project-artwork--dark {
-  background: #1b1b1a;
+  background: var(--dark-artwork-mat);
 }
 
 .project-image {
@@ -919,7 +930,7 @@ button {
 }
 
 .type-art--2 {
-  background: #111;
+  background: var(--dark-artwork-mat);
 }
 
 .type-art--3 {
