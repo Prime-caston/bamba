@@ -61,7 +61,7 @@ export default function Home() {
           <h1 className="hero-title" id="hero-title">
             Good ideas<br />
             deserve <span className="hero-accent">good</span><br />
-            <span className="hero-accent">design.</span>
+            <span className="hero-serif">design.</span>
           </h1>
           <div className="hero-bottom">
             <p className="hero-intro">
@@ -77,7 +77,6 @@ export default function Home() {
           <div className="graphic-orbit graphic-orbit--outer" />
           <div className="graphic-orbit graphic-orbit--inner" />
           <span className="graphic-spark">✳</span>
-          <span className="graphic-word">IDEAS<br />IN MOTION</span>
           <span className="graphic-number">NO. 001</span>
         </div>
         <span aria-hidden="true" className="hero-index">PORTFOLIO&nbsp; / &nbsp;01</span>

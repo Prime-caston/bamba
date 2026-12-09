@@ -431,17 +431,6 @@ button {
   line-height: 1;
 }
 
-.graphic-word {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  font-family: "Century Gothic", Arial, sans-serif;
-  font-size: clamp(30px, 4.1vw, 59px);
-  letter-spacing: -0.05em;
-  line-height: 0.83;
-  transform: translate(-50%, -50%) rotate(-12deg);
-}
-
 .graphic-number {
   position: absolute;
   right: 10%;
