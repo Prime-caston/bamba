@@ -61,7 +61,7 @@ export default function Home() {
           <h1 className="hero-title" id="hero-title">
             Good ideas<br />
             deserve <span className="hero-accent">good</span><br />
-            <span className="hero-serif">design.</span>
+            <span className="hero-accent">design.</span>
           </h1>
           <div className="hero-bottom">
             <p className="hero-intro">
