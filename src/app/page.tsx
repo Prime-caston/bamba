@@ -122,7 +122,7 @@ export default function Home() {
         <div className="type-heading">
           <div>
             <p className="eyebrow">In between the briefs</p>
-            <h2 id="type-title">Type, with<br /><span>a little attitude.</span></h2>
+            <h2 id="type-title">Type, with<br /><span>a little attitude!</span></h2>
           </div>
           <p>
             A few self-initiated experiments. Because sometimes a good typeface
