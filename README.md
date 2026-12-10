@@ -18,9 +18,10 @@ The portfolio uses Sanity as its content manager. The editor is available at `/s
 ### One-time setup
 
 1. Create a Sanity project and a **public-read** dataset (the Studio itself still requires Sanity sign-in).
-2. Copy `.env.example` to `.env.local` and fill in the project ID, dataset, and a Sanity API token with write access. Keep the token private; it is only used for the initial content import and must never use a `NEXT_PUBLIC_` name.
-3. Run `npm run seed:sanity` once. This uploads the existing portfolio artwork and imports the current page copy, gallery images, and selected-work projects.
-4. Run `npm run dev`, open [http://localhost:3000/studio](http://localhost:3000/studio), sign in, and edit/publish content.
+2. In Sanity Manage, open **API → CORS origins** and add `http://localhost:3000` with **Allow credentials** enabled. This lets the embedded Studio use your Sanity sign-in from the local site.
+3. Copy `.env.example` to `.env.local` and fill in the project ID, dataset, and a Sanity API token with write access. Keep the token private; it is only used for the initial content import and must never use a `NEXT_PUBLIC_` name.
+4. Run `npm run seed:sanity` once. This uploads the existing portfolio artwork and imports the current page copy, gallery images, and selected-work projects.
+5. Run `npm run dev`, open [http://localhost:3000/studio](http://localhost:3000/studio), sign in, and edit/publish content.
 
 Set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` in the deployment environment too. Do not add `SANITY_API_TOKEN` to the public website environment. Without Sanity settings, the site intentionally displays the original local content so it remains usable before setup.
 
