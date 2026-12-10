@@ -11,15 +11,19 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-## Where to make changes
+## Edit portfolio content
 
-- `src/data/projects.ts` contains the slides, captions, and image descriptions for the work carousel.
-- `src/components/BriocheGallery.tsx` controls the Social and Menu page galleries.
-- `src/components/ThemeToggle.tsx` and `src/components/ThemeProvider.tsx` provide the manual, saved light/dark theme switch.
-- `src/app/page.tsx` contains the page sections, horizontal navigation, and Projects dropdown.
-- `src/app/globals.css` contains the visual styles and local font definitions.
-- `public/work/` and `public/fonts/` contain the portfolio artwork and font files.
+The portfolio uses Sanity as its content manager. The editor is available at `/studio`; it lets you change page copy, navigation labels, selected-work cards and order, Brioche gallery categories/pages, and typography artwork. Editing and publishing require a Sanity account. Published content is refreshed by the website within about a minute.
 
-The carousels are intentionally manual: visitors can move through projects and Brioche page images with category, arrow, and page controls, without autoplay. Brioche's social campaign and catering menu are displayed inline as image galleries.
+### One-time setup
 
-The approved 1200×630 social preview is `src/app/opengraph-image.jpg`. Share metadata uses the request host so the image URL works on local and deployed servers. Set `NEXT_PUBLIC_SITE_URL` when you want to use a fixed canonical domain instead.
+1. Create a Sanity project and a **public-read** dataset (the Studio itself still requires Sanity sign-in).
+2. Copy `.env.example` to `.env.local` and fill in the project ID, dataset, and a Sanity API token with write access. Keep the token private; it is only used for the initial content import and must never use a `NEXT_PUBLIC_` name.
+3. Run `npm run seed:sanity` once. This uploads the existing portfolio artwork and imports the current page copy, gallery images, and selected-work projects.
+4. Run `npm run dev`, open [http://localhost:3000/studio](http://localhost:3000/studio), sign in, and edit/publish content.
+
+Set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` in the deployment environment too. Do not add `SANITY_API_TOKEN` to the public website environment. Without Sanity settings, the site intentionally displays the original local content so it remains usable before setup.
+
+Layout, styling, fonts, and interactive behavior remain in the codebase; `/studio` is for changing portfolio content and artwork, not redesigning the site.
+
+The carousels remain manual, with category, arrow, and page controls. The approved 1200×630 social preview is `src/app/opengraph-image.jpg`. Share metadata uses the request host so the image URL works on local and deployed servers. Set `NEXT_PUBLIC_SITE_URL` when you want to use a fixed canonical domain instead.

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { projects } from "@/data/projects";
+import type { Project } from "@/data/projects";
 
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   return (
@@ -21,7 +21,15 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   );
 }
 
-export default function ProjectCarousel() {
+export default function ProjectCarousel({
+  projects,
+  hint,
+  paginationLabel,
+}: {
+  projects: Project[];
+  hint: string;
+  paginationLabel: string;
+}) {
   const [activeIndex, setActiveIndex] = useState(0);
   const project = projects[activeIndex];
   const projectNumber = String(activeIndex + 1).padStart(2, "0");
@@ -73,13 +81,13 @@ export default function ProjectCarousel() {
                 <ArrowIcon direction="right" />
               </button>
             </div>
-            <span className="carousel-hint">Take a look around</span>
+            <span className="carousel-hint">{hint}</span>
           </div>
         </div>
       </div>
 
       <div aria-label="Choose a project" className="carousel-pagination">
-        <span className="pagination-label">Selected work</span>
+        <span className="pagination-label">{paginationLabel}</span>
         <div className="pagination-dots">
           {projects.map((item, index) => (
             <button

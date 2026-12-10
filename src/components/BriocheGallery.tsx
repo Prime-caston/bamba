@@ -2,65 +2,21 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import type { GalleryCategory } from "@/data/site";
 
-type CategoryId = "social" | "menu";
-
-const categories: {
-  id: CategoryId;
-  label: string;
-  pages: { src: string; alt: string }[];
-}[] = [
-  {
-    id: "social",
-    label: "Social campaign",
-    pages: [
-      {
-        src: "/work/brioche-social-1.jpg",
-        alt: "Brioche social campaign: Not Another Day at the Office, with cherries and coffee",
-      },
-      {
-        src: "/work/brioche-social-2.jpg",
-        alt: "Brioche social campaign: Not Another Day at the Office, with coffee and an orange drink",
-      },
-      {
-        src: "/work/brioche-social-3.jpg",
-        alt: "Brioche social campaign: Not Another Day at the Office, with coffee and a fruit drink",
-      },
-    ],
-  },
-  {
-    id: "menu",
-    label: "Catering menu",
-    pages: [
-      {
-        src: "/work/brioche-menu-1.jpg",
-        alt: "Brioche catering menu page with a selection of savory dishes and prices",
-      },
-      {
-        src: "/work/brioche-menu-2.jpg",
-        alt: "Brioche catering menu page featuring small plates and catering selections",
-      },
-      {
-        src: "/work/brioche-menu-3.jpg",
-        alt: "Brioche catering menu page with additional dishes and menu prices",
-      },
-      {
-        src: "/work/brioche-menu-4.jpg",
-        alt: "Brioche catering menu page with pastry and beverage selections",
-      },
-    ],
-  },
-];
-
-export default function BriocheGallery() {
-  const [categoryId, setCategoryId] = useState<CategoryId>("social");
+export default function BriocheGallery({
+  categories,
+}: {
+  categories: GalleryCategory[];
+}) {
+  const [categoryIndex, setCategoryIndex] = useState(0);
   const [pageIndex, setPageIndex] = useState(0);
-  const category = categories.find((item) => item.id === categoryId)!;
+  const category = categories[categoryIndex];
   const page = category.pages[pageIndex];
   const pageCount = category.pages.length;
 
-  function selectCategory(id: CategoryId) {
-    setCategoryId(id);
+  function selectCategory(index: number) {
+    setCategoryIndex(index);
     setPageIndex(0);
   }
 
@@ -71,12 +27,12 @@ export default function BriocheGallery() {
   return (
     <div className="brioche-gallery">
       <div aria-label="Brioche project categories" className="brioche-categories" role="group">
-        {categories.map((item) => (
+        {categories.map((item, index) => (
           <button
-            aria-pressed={item.id === categoryId}
-            className={`brioche-category${item.id === categoryId ? " is-active" : ""}`}
-            key={item.id}
-            onClick={() => selectCategory(item.id)}
+            aria-pressed={index === categoryIndex}
+            className={`brioche-category${index === categoryIndex ? " is-active" : ""}`}
+            key={item.label}
+            onClick={() => selectCategory(index)}
             type="button"
           >
             <span>{item.label}</span>
