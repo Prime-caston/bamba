@@ -12,6 +12,9 @@ if (!projectId || !dataset) {
   );
 }
 
+process.env.SANITY_STUDIO_PROJECT_ID = projectId;
+process.env.SANITY_STUDIO_DATASET = dataset;
+
 export default defineCliConfig({
   api: { projectId, dataset },
   deployment: {
