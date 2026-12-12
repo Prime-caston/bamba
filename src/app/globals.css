@@ -620,6 +620,60 @@ button {
   animation: reveal 350ms ease both;
 }
 
+.image-navigation {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  pointer-events: none;
+}
+
+.image-nav-button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 50%;
+  background: rgba(25, 26, 23, 0.72);
+  color: #fff;
+  pointer-events: auto;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.image-nav-button:hover {
+  transform: scale(1.06);
+  border-color: var(--acid);
+  background: var(--acid);
+  color: var(--ink);
+}
+
+.image-nav-button:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 3px;
+}
+
+.image-nav-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.image-nav-button > span {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.image-nav-button path {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
 @keyframes reveal {
   from {
     opacity: 0.55;
@@ -691,42 +745,8 @@ button {
   padding-top: 16px;
 }
 
-.carousel-arrows {
-  display: flex;
-  gap: 8px;
-}
-
-.arrow-button {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: transparent;
-  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
-}
-
-.arrow-button path {
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
-}
-
-.arrow-button:hover,
-.arrow-button--next {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.arrow-button--next:hover {
-  opacity: 0.78;
-}
-
 .carousel-hint {
+  margin-left: auto;
   color: var(--muted);
   font-size: 9px;
   letter-spacing: 0.05em;
@@ -896,23 +916,6 @@ button {
   justify-content: space-between;
   gap: 12px;
   border-bottom: 1px solid var(--line);
-}
-
-.brioche-page-arrow {
-  display: inline-flex;
-  min-height: 38px;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  font-size: 9px;
-  font-weight: 400;
-}
-
-.brioche-page-arrow:hover {
-  opacity: 0.62;
 }
 
 .brioche-page-dots {
@@ -1385,11 +1388,6 @@ button {
 
   .brioche-gallery-controls {
     gap: 8px;
-  }
-
-  .brioche-page-arrow {
-    gap: 5px;
-    font-size: 8px;
   }
 
   .brioche-page-dot {

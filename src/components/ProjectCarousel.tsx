@@ -71,17 +71,33 @@ export default function ProjectCarousel({
       tabIndex={0}
     >
       <div className="carousel-grid">
-        <div
-          className={`project-artwork project-artwork--${project.tone}`}
-          key={project.image}
-        >
+        <div className={`project-artwork project-artwork--${project.tone}`}>
           <Image
             alt={project.alt}
             className="project-image"
             fill
+            key={project.image}
             sizes="(max-width: 900px) 100vw, 58vw"
             src={project.image}
           />
+          <div aria-label="Project image navigation" className="image-navigation" role="group">
+            <button
+              aria-label="Previous project"
+              className="image-nav-button"
+              onClick={() => showProject(activeIndex - 1)}
+              type="button"
+            >
+              <ArrowIcon direction="left" />
+            </button>
+            <button
+              aria-label="Next project"
+              className="image-nav-button"
+              onClick={() => showProject(activeIndex + 1)}
+              type="button"
+            >
+              <ArrowIcon direction="right" />
+            </button>
+          </div>
           <span className="artwork-index">{projectNumber} / {totalProjects}</span>
         </div>
 
@@ -92,24 +108,6 @@ export default function ProjectCarousel({
           <p className="project-description">{project.description}</p>
 
           <div className="carousel-controls">
-            <div className="carousel-arrows">
-              <button
-                aria-label="Previous project"
-                className="arrow-button"
-                onClick={() => showProject(activeIndex - 1)}
-                type="button"
-              >
-                <ArrowIcon direction="left" />
-              </button>
-              <button
-                aria-label="Next project"
-                className="arrow-button arrow-button--next"
-                onClick={() => showProject(activeIndex + 1)}
-                type="button"
-              >
-                <ArrowIcon direction="right" />
-              </button>
-            </div>
             <span className="carousel-hint">{hint}</span>
           </div>
         </div>

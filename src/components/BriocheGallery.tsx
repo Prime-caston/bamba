@@ -72,28 +72,39 @@ export default function BriocheGallery({
         ))}
       </div>
 
-      <div className="brioche-gallery-frame" key={page.src}>
+      <div className="brioche-gallery-frame">
         <Image
           alt={page.alt}
           className="brioche-gallery-image"
           fill
+          key={page.src}
           sizes="(max-width: 700px) 90vw, 52vw"
           src={page.src}
         />
+        <div aria-label="Gallery image navigation" className="image-navigation" role="group">
+          <button
+            aria-label={`Previous ${category.label.toLowerCase()} page`}
+            className="image-nav-button"
+            onClick={() => showPage(pageIndex - 1)}
+            type="button"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <button
+            aria-label={`Next ${category.label.toLowerCase()} page`}
+            className="image-nav-button"
+            onClick={() => showPage(pageIndex + 1)}
+            type="button"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
         <span className="brioche-page-count">
           {String(pageIndex + 1).padStart(2, "0")} / {String(pageCount).padStart(2, "0")}
         </span>
       </div>
 
       <div className="brioche-gallery-controls">
-        <button
-          aria-label={`Previous ${category.label.toLowerCase()} page`}
-          className="brioche-page-arrow"
-          onClick={() => showPage(pageIndex - 1)}
-          type="button"
-        >
-          <span aria-hidden="true">←</span> Previous
-        </button>
         <div aria-label={`${category.label} pages`} className="brioche-page-dots">
           {category.pages.map((item, index) => (
             <button
@@ -106,14 +117,6 @@ export default function BriocheGallery({
             />
           ))}
         </div>
-        <button
-          aria-label={`Next ${category.label.toLowerCase()} page`}
-          className="brioche-page-arrow"
-          onClick={() => showPage(pageIndex + 1)}
-          type="button"
-        >
-          Next <span aria-hidden="true">→</span>
-        </button>
       </div>
       <span aria-live="polite" className="sr-only">
         {category.label}, page {pageIndex + 1} of {pageCount}
