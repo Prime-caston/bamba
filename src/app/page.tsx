@@ -47,7 +47,14 @@ export default async function Home() {
           </p>
           <h1 className="hero-title" id="hero-title">
             {settings.heroLine1}<br />
-            {settings.heroLine2Prefix} <span className="hero-accent">{settings.heroAccent}</span><br />
+            {settings.heroLine2Prefix}{" "}
+            <span className="hero-accent">
+              <span className="hero-accent__shimmer">{settings.heroAccent}</span>
+              <span aria-hidden="true" className="hero-accent__swap">
+                {settings.heroAccent.toUpperCase()}
+              </span>
+            </span>
+            <br />
             <span className="hero-tittle">{settings.heroLine3}</span>
           </h1>
           <div className="hero-bottom">
