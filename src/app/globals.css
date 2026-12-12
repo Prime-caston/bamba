@@ -366,7 +366,7 @@ button {
   --hero-shimmer-base: #191a17;
   --hero-shimmer-light: #fbffe7;
   --hero-shimmer-glow: rgba(216, 242, 74, 0.62);
-  animation: hero-organic-shimmer 7s ease-in-out infinite;
+  animation: hero-organic-shimmer 5s ease-in-out infinite alternate;
   transition: opacity 220ms ease;
 }
 
@@ -407,8 +407,8 @@ button {
 
 :root[data-theme="dark"] .hero-accent__shimmer {
   --hero-shimmer-base: var(--ink);
-  --hero-shimmer-light: #fffef6;
-  --hero-shimmer-glow: rgba(216, 242, 74, 0.34);
+  --hero-shimmer-light: #d8f24a;
+  --hero-shimmer-glow: rgba(216, 242, 74, 0.68);
 }
 
 :root[data-theme="dark"] .hero-accent::after {
@@ -417,14 +417,12 @@ button {
 }
 
 @keyframes hero-organic-shimmer {
-  0%,
-  12% {
+  from {
     background-position: 100% 50%, 0% 50%;
   }
 
-  72%,
-  100% {
-    background-position: -12% 50%, 100% 62%;
+  to {
+    background-position: 0% 50%, 100% 62%;
   }
 }
 
