@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import type { Project } from "@/data/projects";
 
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
@@ -39,8 +39,37 @@ export default function ProjectCarousel({
     setActiveIndex((index + projects.length) % projects.length);
   }
 
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+
+    const target = event.target;
+    if (
+      target instanceof HTMLElement &&
+      (target.isContentEditable || target.matches("input, textarea, select"))
+    ) {
+      return;
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showProject(activeIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showProject(activeIndex + 1);
+    }
+  }
+
   return (
-    <div className="carousel-shell">
+    <div
+      aria-keyshortcuts="ArrowLeft ArrowRight"
+      aria-label={`${paginationLabel}. Use Left and Right Arrow keys to switch projects.`}
+      className="carousel-shell"
+      onKeyDown={handleKeyDown}
+      role="region"
+      tabIndex={0}
+    >
       <div className="carousel-grid">
         <div
           className={`project-artwork project-artwork--${project.tone}`}

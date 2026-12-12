@@ -592,6 +592,12 @@ button {
   border-top: 1px solid var(--line);
 }
 
+.carousel-shell:focus-visible,
+.brioche-gallery:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
 .carousel-grid {
   display: grid;
   min-height: 440px;
@@ -871,6 +877,7 @@ button {
 .brioche-gallery-image {
   object-fit: contain;
   padding: 12px;
+  animation: reveal 350ms ease both;
 }
 
 .brioche-page-count {

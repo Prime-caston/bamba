@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import type { GalleryCategory } from "@/data/site";
 
 export default function BriocheGallery({
@@ -24,8 +24,37 @@ export default function BriocheGallery({
     setPageIndex((index + pageCount) % pageCount);
   }
 
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+
+    const target = event.target;
+    if (
+      target instanceof HTMLElement &&
+      (target.isContentEditable || target.matches("input, textarea, select"))
+    ) {
+      return;
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showPage(pageIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showPage(pageIndex + 1);
+    }
+  }
+
   return (
-    <div className="brioche-gallery">
+    <div
+      aria-keyshortcuts="ArrowLeft ArrowRight"
+      aria-label="Brioche image gallery. Use Left and Right Arrow keys to switch pages."
+      className="brioche-gallery"
+      onKeyDown={handleKeyDown}
+      role="region"
+      tabIndex={0}
+    >
       <div aria-label="Brioche project categories" className="brioche-categories" role="group">
         {categories.map((item, index) => (
           <button
