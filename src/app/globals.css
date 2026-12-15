@@ -115,7 +115,7 @@ button {
   position: relative;
   z-index: 2;
   display: flex;
-  height: 96px;
+  height: clamp(72px, 8vw, 96px);
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
@@ -292,12 +292,12 @@ button {
 .hero {
   position: relative;
   display: grid;
-  min-height: 640px;
+  min-height: calc(100svh - clamp(72px, 8vw, 96px));
   grid-template-columns: minmax(0, 1fr) minmax(260px, 0.65fr);
   align-items: center;
   overflow: hidden;
-  padding-top: 40px;
-  padding-bottom: 80px;
+  padding-top: clamp(24px, 5vh, 40px);
+  padding-bottom: clamp(48px, 8vh, 80px);
 }
 
 .hero-copy {
@@ -333,7 +333,7 @@ button {
 .hero-title {
   margin: 0;
   font-family: "Century Gothic", Arial, sans-serif;
-  font-size: clamp(76px, 11vw, 158px);
+  font-size: clamp(76px, min(8.2vw, 14vh), 122px);
   font-weight: 400;
   letter-spacing: -0.065em;
   line-height: 0.87;
@@ -441,7 +441,7 @@ button {
   align-items: end;
   justify-content: space-between;
   gap: 24px;
-  margin-top: 36px;
+  margin-top: clamp(20px, 4vh, 36px);
 }
 
 .hero-intro {
@@ -476,11 +476,13 @@ button {
   inset: 9%;
   border: 1px solid var(--graphic-line);
   border-radius: 50%;
+  animation: orbit-breathe 7s ease-in-out infinite alternate;
 }
 
 .graphic-orbit--inner {
   inset: 24%;
   border-color: var(--graphic-subline);
+  animation-delay: -3.5s;
 }
 
 .graphic-spark {
@@ -490,6 +492,7 @@ button {
   color: #a4be30;
   font-size: clamp(48px, 7vw, 90px);
   line-height: 1;
+  animation: spark-pulse 4.5s ease-in-out infinite;
 }
 
 .graphic-number {
@@ -510,6 +513,29 @@ button {
   font-size: 9px;
   font-weight: 400;
   letter-spacing: 0.14em;
+}
+
+@keyframes orbit-breathe {
+  from {
+    transform: scale(0.96) rotate(-2deg);
+  }
+
+  to {
+    transform: scale(1.04) rotate(2deg);
+  }
+}
+
+@keyframes spark-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: rotate(0deg) scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: rotate(12deg) scale(1.08);
+  }
 }
 
 .discipline-strip {
@@ -1118,7 +1144,7 @@ button {
 
 @media (max-width: 900px) {
   .hero {
-    min-height: 590px;
+    min-height: calc(100svh - 72px);
     grid-template-columns: 1fr;
   }
 
@@ -1133,7 +1159,7 @@ button {
   }
 
   .hero-title {
-    font-size: clamp(78px, 14vw, 120px);
+    font-size: clamp(62px, min(14vw, 15vh), 112px);
   }
 
   .carousel-grid {
@@ -1173,7 +1199,7 @@ button {
   }
 
   .site-header {
-    height: 75px;
+    height: 68px;
   }
 
   .brand-mark {
@@ -1187,8 +1213,8 @@ button {
   }
 
   .site-nav {
-    gap: 6px;
-    font-size: 8px;
+    gap: 4px;
+    font-size: 7px;
   }
 
   .projects-trigger {
@@ -1198,7 +1224,7 @@ button {
   .nav-contact {
     min-height: 33px;
     gap: 5px;
-    padding: 0 6px;
+    padding: 0 5px;
     white-space: nowrap;
   }
 
@@ -1219,19 +1245,19 @@ button {
   }
 
   .hero {
-    min-height: 600px;
+    min-height: calc(100svh - 68px);
     align-items: center;
-    padding-top: 25px;
-    padding-bottom: 65px;
+    padding-top: 18px;
+    padding-bottom: clamp(38px, 7vh, 58px);
   }
 
   .hero-eyebrow {
-    margin-bottom: 23px;
-    font-size: 9px;
+    margin-bottom: clamp(14px, 3vh, 23px);
+    font-size: 8px;
   }
 
   .hero-title {
-    font-size: clamp(67px, 17.4vw, 105px);
+    font-size: clamp(48px, min(16.5vw, 14vh), 105px);
     line-height: 0.85;
   }
 
@@ -1245,8 +1271,8 @@ button {
   .hero-bottom {
     align-items: flex-start;
     flex-direction: column;
-    gap: 18px;
-    margin-top: 28px;
+    gap: clamp(12px, 2vh, 18px);
+    margin-top: clamp(16px, 3vh, 28px);
   }
 
   .hero-intro {
@@ -1452,9 +1478,21 @@ button {
     padding-bottom: 12px;
   }
 
+  .hero {
+    min-height: calc(100svh - 99px);
+  }
+
   .site-nav {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .brand-name {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: clamp(46px, 15.5vw, 54px);
   }
 
   .brioche-gallery-frame {
